@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://mjkuqntmu5cn"]
+
+[ext_resource type="Script" uid="uid://i8gwser6soos" path="res://charmovement.gd" id="1_hv33n"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ac1ec"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0fo8t"]
+
+[node name="Mime" type="CharacterBody3D" unique_id=1613760851]
+script = ExtResource("1_hv33n")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1327602425]
+mesh = SubResource("CapsuleMesh_ac1ec")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=180108600]
+shape = SubResource("CapsuleShape3D_0fo8t")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=528969263 groups=["mime"]]
+target_desired_distance = 1.7
+avoidance_enabled = true
+radius = 0.7
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1052121875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5365779, 0)
+visible = false
+billboard = 1
+text = "AAAAAAAAAAAAAAAAAAAAAAA"
+font_size = 150
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]

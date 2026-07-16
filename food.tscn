@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b2eq443v5mcmj"]
+
+[ext_resource type="Script" uid="uid://dy86v20gji5st" path="res://food.gd" id="1_8txok"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_sh8gs"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ac1ec"]
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=183685123 groups=["food"]]
+mass = 0.1
+script = ExtResource("1_8txok")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=959255427]
+mesh = SubResource("SphereMesh_sh8gs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1813854445]
+shape = SubResource("SphereShape3D_ac1ec")

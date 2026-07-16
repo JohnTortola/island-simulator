@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://0078gf26wmcx"]
+
+[ext_resource type="Script" uid="uid://ck7iqc7qn3h28" path="res://node_3d.gd" id="1_a0tk4"]
+[ext_resource type="PackedScene" uid="uid://mjkuqntmu5cn" path="res://mime.tscn" id="1_noarx"]
+[ext_resource type="Script" uid="uid://cck65hcler4k7" path="res://totem.gd" id="2_a0tk4"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_sh8gs"]
+vertices = PackedVector3Array(-24.5, 0.45, -24.5, -24.5, 0.45, 24.5, 24.5, 0.45, 24.5, 24.5, 0.45, -24.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sh8gs"]
+size = Vector2(50, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ycgg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sh8gs"]
+size = Vector3(1, 8, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ac1ec"]
+size = Vector3(1, 8, 1)
+
+[node name="Node3D" type="Node3D" unique_id=1846132849]
+script = ExtResource("1_a0tk4")
+
+[node name="Mime" parent="." unique_id=1613760851 node_paths=PackedStringArray("totem") instance=ExtResource("1_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 0)
+totem = NodePath("../Totem")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1031168676]
+navigation_mesh = SubResource("NavigationMesh_sh8gs")
+
+[node name="Island" type="StaticBody3D" parent="NavigationRegion3D" unique_id=2114671687]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Island" unique_id=1737604159]
+mesh = SubResource("PlaneMesh_sh8gs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Island" unique_id=181521390]
+transform = Transform3D(50, 0, 0, 0, 0.1, 0, 0, 0, 50, 0, 0, 0)
+shape = SubResource("BoxShape3D_1ycgg")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1560030703]
+transform = Transform3D(-4.371139e-08, -0.9063078, 0.42261824, 0, 0.42261824, 0.9063078, -1, 3.9615973e-08, -1.847323e-08, 20, 25, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=302916420]
+transform = Transform3D(-0.50000006, -0.4330127, 0.75, 0, 0.8660254, 0.5, -0.8660254, 0.25000003, -0.43301275, 0, 30, 0)
+
+[node name="Totem" type="StaticBody3D" parent="." unique_id=2091532914]
+script = ExtResource("2_a0tk4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Totem" unique_id=1089159464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.492546, 0)
+mesh = SubResource("BoxMesh_sh8gs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Totem" unique_id=429241453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4913025, 0)
+shape = SubResource("BoxShape3D_ac1ec")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="Totem" unique_id=343051327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+radius = 0.7
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+
+[connection signal="input_event" from="Totem" to="Totem" method="_on_input_event"]
